@@ -54,11 +54,11 @@
   ul.ticks.no li::before{content:"\2716";color:var(--brown)}
 
   /* best-of badges */
-  .badges{display:flex;flex-wrap:wrap;gap:20px;margin-top:60px;align-items:center}
+  .badges{display:grid;grid-template-columns:repeat(4,230px);gap:18px 60px;margin-top:34px;align-items:center;justify-items:center}
   .badge{width:180px;height:180px;border-radius:50%;background:var(--brown);color:#fff;border:10px solid var(--copper);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
   .badge small{font-size:20px;letter-spacing:2px;color:var(--tan);font-weight:700}
   .badge b{font-size:50px}
-  .badges img{width:190px;height:200px;object-fit:contain}
+  .badges img{width:230px;height:220px;object-fit:contain}
 
   /* thank-you cards */
   .thanks{display:flex;gap:70px;align-items:center;height:100%}
@@ -107,7 +107,7 @@
 const OPEN = '8:00 AM';          // same start time Mon–Fri
 const CLOSE = {1:'4:30 PM',2:'4:30 PM',3:'4:30 PM',4:'4:30 PM',5:'2:00 PM'}; // 1=Mon … 5=Fri
 
-const PHONE = '(218) 346-4834';
+const PHONE = '(218) 346-4834';  // call or text
 const WEB = 'stevessanitation.com';
 const ADDRESS = '140 6th Avenue NE, Perham, MN 56573';
 const FOUNDED = new Date(1986, 11, 15);       // Dec 15, 1986
@@ -124,7 +124,7 @@ const ANNOUNCE = [];
 
 const SLIDE_MS = 13000;          // time per slide
 const RELOAD_MS = 6 * 3600e3;    // reload page every 6 hours
-const BUILD = 2;                 // bump on every deploy
+const BUILD = 3;                 // bump on every deploy
 
 /* ============================================================= */
 
@@ -222,9 +222,27 @@ S.push(function recycling(){
 });
 
 S.push(function batteries(){
-  return '<div class="kicker">Safety</div><h1>Batteries &amp; vapes<br>never go in the cart</h1>' +
-    '<p class="big">Lithium batteries get crushed in our trucks and at the processing facility, and they start fires. ' +
-    'Tape the ends and take batteries, vapes and e-cigarettes to a household hazardous waste drop-off or a battery recycling bin.</p>';
+  // simple drawn icons (viewBox 0 0 120 120)
+  const NO = '<circle cx="60" cy="60" r="52" fill="none" stroke="#c0392b" stroke-width="9"/><path d="M23 23L97 97" stroke="#c0392b" stroke-width="9" stroke-linecap="round"/>';
+  const ICONS = [
+    ['Household batteries', '<rect x="44" y="26" width="32" height="74" rx="6" fill="#4b2a1f"/><rect x="44" y="26" width="32" height="20" rx="6" fill="#a9692b"/><rect x="53" y="18" width="14" height="9" rx="2" fill="#a9692b"/><path d="M60 58v16M52 66h16" stroke="#fff" stroke-width="5" stroke-linecap="round"/>'],
+    ['Vapes &amp; e-cigarettes', '<g transform="rotate(-35 60 60)"><rect x="50" y="14" width="20" height="84" rx="9" fill="#4b2a1f"/><rect x="54" y="6" width="12" height="14" rx="4" fill="#c9ad7f"/><rect x="50" y="64" width="20" height="6" fill="#a9692b"/><circle cx="60" cy="88" r="4" fill="#f2a516"/></g>'],
+    ['Phone &amp; laptop batteries', '<rect x="34" y="14" width="52" height="92" rx="10" fill="#4b2a1f"/><rect x="40" y="24" width="40" height="70" rx="4" fill="#c9ad7f"/><path d="M64 34L50 62h12l-6 22 16-30H60z" fill="#4b2a1f"/>'],
+    ['Power tool batteries', '<rect x="22" y="48" width="76" height="50" rx="8" fill="#4b2a1f"/><rect x="38" y="30" width="44" height="22" rx="4" fill="#a9692b"/><rect x="44" y="36" width="32" height="6" rx="2" fill="#4b2a1f"/><path d="M64 56L52 76h10l-4 16 14-22H62z" fill="#f2a516"/>']
+  ];
+  const TAPE = '<rect x="20" y="44" width="70" height="34" rx="6" fill="#4b2a1f"/><rect x="90" y="53" width="10" height="16" rx="2" fill="#a9692b"/><rect x="82" y="36" width="24" height="50" rx="3" fill="#c9ad7f" opacity=".9" transform="rotate(8 94 61)"/>';
+  const DROP = '<path d="M28 52h64l-6 54H34z" fill="#a9692b"/><rect x="22" y="44" width="76" height="12" rx="3" fill="#4b2a1f"/><path d="M60 8v30M48 26l12 13 12-13" stroke="#4b2a1f" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="50" y="64" width="20" height="32" rx="4" fill="#fff"/><rect x="55" y="60" width="10" height="5" fill="#fff"/>';
+  function svg(inner){ return '<svg viewBox="0 0 120 120" width="150" height="150">' + inner + '</svg>'; }
+  return '<div class="kicker">Safety</div><h1 style="font-size:84px">Batteries never go in the cart</h1>' +
+    '<h2>Crushed lithium batteries start fires in our trucks and at the processing facility.</h2>' +
+    '<div class="row" style="margin-top:34px;gap:30px">' + ICONS.map(function(i){
+      return '<div class="card" style="text-align:center;padding:24px 16px;border-top-color:#c0392b">' + svg(i[1] + NO) +
+        '<p style="font-size:32px;font-weight:700;color:var(--brown);margin-top:8px">' + i[0] + '</p></div>'; }).join('') + '</div>' +
+    '<div class="row" style="margin-top:28px;gap:30px;align-items:center">' +
+      '<div class="row" style="flex:1;gap:20px;align-items:center"><svg viewBox="0 0 120 120" width="110" height="110" style="flex:none">' + TAPE + '</svg>' +
+        '<p style="font-size:36px"><b style="color:var(--copper)">1. Tape the ends</b><br>Clear tape over the metal ends</p></div>' +
+      '<div class="row" style="flex:1;gap:20px;align-items:center"><svg viewBox="0 0 120 120" width="110" height="110" style="flex:none">' + DROP + '</svg>' +
+        '<p style="font-size:36px"><b style="color:var(--copper)">2. Drop them off</b><br>Household hazardous waste site or a store battery bin</p></div></div>';
 });
 
 S.push(function services(){
@@ -233,7 +251,7 @@ S.push(function services(){
     c('Residential','Weekly cart trash pickup and every-other-week recycling.') +
     c('Commercial','Dumpsters and recycling for businesses of every size.') +
     c('Roll-off dumpsters','Cleanouts, remodels, roofing and construction projects.') +
-    '</div><p class="big">Ask us at the counter or call <b>' + PHONE + '</b>.</p>';
+    '</div><p class="big">Ask us at the counter, or call or text <b>' + PHONE + '</b>.</p>';
 });
 
 S.push(function bestOf(){
@@ -262,7 +280,8 @@ S.push(function notices(now){
 
 S.push(function contact(){
   return '<div class="row" style="align-items:center;height:100%"><div style="flex:1"><div class="kicker">Get in touch</div>' +
-    '<h1>Questions? Just ask.</h1><p class="big" style="font-size:60px;font-weight:800;color:var(--brown)">' + PHONE + '</p>' +
+    '<h1>Questions? Just ask.</h1><p class="big" style="font-size:40px;font-weight:700;color:var(--copper);margin-top:34px">Call or text</p>' +
+    '<p style="font-size:72px;font-weight:800;color:var(--brown)">' + PHONE + '</p>' +
     '<p class="big" style="margin-top:10px">' + WEB + '<br>' + ADDRESS + '</p></div>' +
     '<div style="text-align:center"><img class="qr" src="{{img:qr-website.svg}}" alt=""><p style="font-size:30px;margin-top:14px">Scan for our website</p></div></div>';
 });
