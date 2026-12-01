@@ -54,11 +54,11 @@
   ul.ticks.no li::before{content:"\2716";color:var(--brown)}
 
   /* best-of badges */
-  .badges{display:grid;grid-template-columns:repeat(4,230px);gap:18px 60px;margin-top:34px;align-items:center;justify-items:center}
+  .badges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 40px;justify-items:center;align-items:center;height:480px;margin-top:20px}
   .badge{width:180px;height:180px;border-radius:50%;background:var(--brown);color:#fff;border:10px solid var(--copper);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
   .badge small{font-size:20px;letter-spacing:2px;color:var(--tan);font-weight:700}
   .badge b{font-size:50px}
-  .badges img{width:230px;height:220px;object-fit:contain}
+  .badges img{max-height:225px;max-width:290px}
 
   /* thank-you cards */
   .thanks{display:flex;gap:70px;align-items:center;height:100%}
@@ -124,7 +124,7 @@ const ANNOUNCE = [];
 
 const SLIDE_MS = 13000;          // time per slide
 const RELOAD_MS = 6 * 3600e3;    // reload page every 6 hours
-const BUILD = 3;                 // bump on every deploy
+const BUILD = 4;                 // bump on every deploy
 
 /* ============================================================= */
 
@@ -259,8 +259,8 @@ S.push(function bestOf(){
   const b = BADGES.length
     ? BADGES.map(function(src){ return '<img src="' + src + '" alt="">'; }).join('')
     : BEST_OF_YEARS.map(function(y){ return '<div class="badge"><small>BEST OF</small><b>' + y + '</b></div>'; }).join('');
-  return '<div class="kicker">Voted by you</div><h1>Best of the Lakes</h1>' +
-    '<h2>' + n + ' years in a row &mdash; thank you, Lakes Area!</h2><div class="badges">' + b + '</div>';
+  return '<div style="text-align:center"><div class="kicker">Voted by you</div><h1 style="font-size:84px">Best of the Lakes</h1>' +
+    '<h2 style="margin-top:6px">' + n + ' years in a row &mdash; thank you, Lakes Area!</h2></div><div class="badges">' + b + '</div>';
 });
 
 THANKS.forEach(function(src){
