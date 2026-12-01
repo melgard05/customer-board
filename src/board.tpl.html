@@ -54,6 +54,7 @@ h1{font-size:88px;line-height:1.02;font-weight:800;margin:0 0 44px;letter-spacin
 
 /* 40 years */
 .forty{--bg:#2e1a12;--acc:#e0b56a;display:grid;grid-template-columns:minmax(0,1fr) 620px;gap:60px;align-items:center}
+.medal svg{position:absolute;inset:0;animation:turn 14s linear infinite}
 .medal{position:relative;width:600px;height:600px;display:grid;place-content:center;text-align:center;color:var(--acc)}
 .medal::before{content:"";position:absolute;inset:60px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#5a3424,#3b2016 70%);box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 0 0 10px rgba(224,181,106,.35)}
 .medal b{position:relative;font-size:300px;line-height:.85;font-weight:800;text-shadow:0 8px 0 rgba(0,0,0,.35)}
@@ -470,7 +471,7 @@ function show(i){
 function go(step){let i=idx+step;if(!deck.length||i>=deck.length){render();i=0}else if(i<0){i=deck.length-1}show(i)}
 function clock(){$('#clock').textContent=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}
 
-const BUILD = 9;   // bump on each deploy so the TV can be checked against the latest commit
+const BUILD = 10;   // bump on each deploy so the TV can be checked against the latest commit
 $('#build').textContent='Build '+BUILD;
 clock();setInterval(clock,1000);
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
