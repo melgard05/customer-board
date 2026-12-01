@@ -5,7 +5,7 @@ import re,base64,os,json
 R=os.path.dirname(os.path.abspath(__file__))
 s=open(os.path.join(R,'board.tpl.html')).read()
 b64=lambda p,mt:f"data:{mt};base64,"+base64.b64encode(open(os.path.join(R,p),'rb').read()).decode()
-M=[('LOGOT','img/logo_t.png','image/png'),('LOGO','img/logo.png','image/png'),('TIPPYO','img/tippy_o.png','image/png'),('TIPPY','img/tippy.png','image/png'),('REAR','img/rear.jpg','image/jpeg'),('FRONT','img/front.jpg','image/jpeg'),('ROLL','img/roll.jpg','image/jpeg'),('QR','img/qr.svg','image/svg+xml')]+[(f'BEST{y}',f'img/best{y}.png','image/png') for y in range(2019,2027)]
+M=[('LOGOT','img/logo_t.png','image/png'),('LOGO','img/logo.png','image/png'),('TIPPYO','img/tippy_o.png','image/png'),('TIPPY','img/tippy.png','image/png'),('QR','img/qr.svg','image/svg+xml')]+[(f'BEST{y}',f'img/best{y}.png','image/png') for y in range(2019,2027)]
 for k,p,mt in M: s=s.replace('{{'+k+'}}',b64(p,mt))
 T=os.path.join(R,'img','thanks')
 cards=[b64(os.path.join('img','thanks',f),'image/png' if f.lower().endswith('.png') else 'image/jpeg') for f in sorted(os.listdir(T)) if f.lower().endswith(('.jpg','.jpeg','.png'))] if os.path.isdir(T) else []
