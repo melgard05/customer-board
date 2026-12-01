@@ -327,7 +327,7 @@ const TORDER=['rear','side','roll'];
 /* ---- battery icons (viewBox 0 0 120 120) ---- */
 const NO='<circle cx="60" cy="60" r="52" fill="none" stroke="#c0392b" stroke-width="9"/><path d="M23 23L97 97" stroke="#c0392b" stroke-width="9" stroke-linecap="round"/>';
 const BATT=[
- ['Household batteries','<rect x="44" y="26" width="32" height="74" rx="6" fill="#4b2a1f"/><rect x="44" y="26" width="32" height="20" rx="6" fill="#a9692b"/><rect x="53" y="18" width="14" height="9" rx="2" fill="#a9692b"/><path d="M60 58v16M52 66h16" stroke="#fff" stroke-width="5" stroke-linecap="round"/>'],
+ ['Earbuds, toothbrushes &amp; toys','<rect x="26" y="58" width="68" height="44" rx="20" fill="#4b2a1f"/><path d="M28 74h64" stroke="#c9ad7f" stroke-width="3"/><circle cx="60" cy="90" r="3" fill="#f2a516"/><circle cx="44" cy="34" r="11" fill="#c9ad7f"/><rect x="40" y="38" width="8" height="20" rx="4" fill="#c9ad7f"/><circle cx="76" cy="34" r="11" fill="#c9ad7f"/><rect x="72" y="38" width="8" height="20" rx="4" fill="#c9ad7f"/>'],
  ['Vapes &amp; e-cigarettes','<g transform="rotate(-35 60 60)"><rect x="50" y="14" width="20" height="84" rx="9" fill="#4b2a1f"/><rect x="54" y="6" width="12" height="14" rx="4" fill="#c9ad7f"/><rect x="50" y="64" width="20" height="6" fill="#a9692b"/><circle cx="60" cy="88" r="4" fill="#f2a516"/></g>'],
  ['Phone &amp; laptop batteries','<rect x="34" y="14" width="52" height="92" rx="10" fill="#4b2a1f"/><rect x="40" y="24" width="40" height="70" rx="4" fill="#c9ad7f"/><path d="M64 34L50 62h12l-6 22 16-30H60z" fill="#4b2a1f"/>'],
  ['Power tool batteries','<rect x="22" y="48" width="76" height="50" rx="8" fill="#4b2a1f"/><rect x="38" y="30" width="44" height="22" rx="4" fill="#a9692b"/><rect x="44" y="36" width="32" height="6" rx="2" fill="#4b2a1f"/><path d="M64 56L52 76h10l-4 16 14-22H62z" fill="#f2a516"/>']
@@ -396,9 +396,10 @@ function build(){
   /* batteries (break room safety look) */
   S.push({cls:'safety',dur:14000,html:`<div class="hz"></div>
     <div class="kick rise" style="--i:0">Fire safety</div>
-    <h1 class="rise" style="--i:1;font-size:84px;margin-bottom:26px">Batteries never go in the cart</h1>
+    <h1 class="rise" style="--i:1;font-size:80px;margin-bottom:8px;max-width:none">Rechargeables never go in the cart</h1>
+    <p class="rise" style="--i:2;font-size:34px;margin:0 0 22px;opacity:.9">Lithium batteries hide in everyday gadgets and start fires in our trucks. Regular alkaline AA/AAA batteries can go in the trash.</p>
     <div class="icons">${BATT.map(([n,s],i)=>`<div class="icon rise" style="--i:${i+2}">${svg(s+NO)}<b>${n}</b></div>`).join('')}</div>
-    <div class="steps"><div class="step rise" style="--i:6">${svg(TAPE)}<div><b>1. Tape the ends</b>Clear tape over the metal ends</div></div>
+    <div class="steps"><div class="step rise" style="--i:6">${svg(TAPE)}<div><b>1. Tape the ends</b>Loose rechargeable batteries: clear tape over the metal ends</div></div>
     <div class="step rise" style="--i:7">${svg(DROP)}<div><b>2. Drop them off</b>Household hazardous waste site or a store battery bin</div></div></div>`});
 
   /* services with the fleet photos */
@@ -463,7 +464,7 @@ function show(i){
 function go(step){let i=idx+step;if(!deck.length||i>=deck.length){render();i=0}else if(i<0){i=deck.length-1}show(i)}
 function clock(){$('#clock').textContent=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}
 
-const BUILD = 5;   // bump on each deploy so the TV can be checked against the latest commit
+const BUILD = 6;   // bump on each deploy so the TV can be checked against the latest commit
 $('#build').textContent='Build '+BUILD;
 clock();setInterval(clock,1000);
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
