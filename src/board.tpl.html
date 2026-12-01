@@ -143,16 +143,6 @@ h1{font-size:88px;line-height:1.02;font-weight:800;margin:0 0 44px;letter-spacin
 .status{display:inline-block;font-size:44px;font-weight:800;padding:16px 36px;border-radius:99px;background:#4b2a1f;color:#fff;margin-right:24px}
 .status.open{background:#a9692b}
 .nextoff{display:inline-block;font-size:36px;font-weight:700;opacity:.85}
-/* recycling */
-.recy{--bg:#f7efe2;--ink:#3b2016;--acc:#a9692b}
-.recy h1{margin-bottom:16px}
-.rgrid{display:grid;grid-template-columns:1.25fr 1fr;gap:34px;margin-top:26px}
-.rbox{background:#fff;border-radius:32px;padding:30px 40px;box-shadow:0 10px 0 #eadbc3}
-.rbox h3{margin:0 0 12px;font-size:44px;font-weight:800}
-.rbox ul{list-style:none;margin:0;padding:0}
-.rbox li{font-size:35px;line-height:1.25;padding:7px 0 7px 58px;position:relative}
-.rbox li::before{content:"\2714";position:absolute;left:0;color:#a9692b;font-weight:900}
-.rbox.no li::before{content:"\2716";color:#c0392b}
 /* services */
 .fleet h1{margin-bottom:26px}
 .fleet .lede{margin-top:24px;max-width:none}
@@ -208,9 +198,6 @@ const PHONE='(218) 346-4834';                                // call or text
 const WEB='stevessanitation.com', ADDRESS='140 6th Avenue NE, Perham, MN 56573';
 const FOUNDED={y:1986,m:11,d:15};                            // December 15, 1986
 const HOLIDAY_LEAD=21;                                       // show the holiday slide this many days ahead
-/* Recycling — Otter Tail County "Recycle More!" guide (2024), page 2 */
-const RECYCLE_YES=['Glass bottles &amp; jars','Aluminum &amp; tin cans','Newspaper, office paper &amp; magazines','Paperboard','Cardboard, flattened &amp; dry','Plastic containers #1, #2 &amp; #5 (caps on)'];
-const RECYCLE_NO=['Bagged recycling','Plastic bags &amp; film (return them to the store)','Food or liquids (empty containers)','Tanglers: hoses, lights, clothing','Styrofoam'];
 /* Short notices, e.g. weather delays. Each shows through its 'until' date (YYYY-MM-DD).
    ['Holiday week','Pickups after the holiday run one day late.','2026-12-31'] */
 const ANNOUNCE=[];
@@ -408,13 +395,6 @@ function build(){
       <div class="tline rise" style="--i:3">${ticks.map(k=>`<div class="tick ${k===yrs?'end':''}" style="left:${k/yrs*100}%">${FOUNDED.y+k}</div>`).join('')}</div></div>
       <div class="medal rise" style="--i:2"><svg viewBox="0 0 600 600"><circle cx="300" cy="300" r="286" fill="none" stroke="#e0b56a" stroke-width="10" stroke-dasharray="26 18"/></svg><b>${yrs}</b><small>YEARS</small></div>`});}}
 
-  /* recycling */
-  S.push({cls:'recy',dur:14000,light:1,html:`<div class="kick rise" style="--i:0">Recycling · every other week</div>
-    <h1 class="rise" style="--i:1">Recycle right</h1>
-    <div class="lede rise" style="--i:2;margin:0">95-gallon cart · everything loose, never bagged</div>
-    <div class="rgrid"><div class="rbox rise" style="--i:3"><h3>Yes, please</h3><ul>${RECYCLE_YES.map(x=>`<li>${x}</li>`).join('')}</ul></div>
-    <div class="rbox no rise" style="--i:4"><h3>Keep out</h3><ul>${RECYCLE_NO.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`});
-
   /* batteries (break room safety look) */
   S.push({cls:'safety',dur:14000,html:`<div class="hz"></div>
     <div class="kick rise" style="--i:0">Fire safety</div>
@@ -490,7 +470,7 @@ function show(i){
 function go(step){let i=idx+step;if(!deck.length||i>=deck.length){render();i=0}else if(i<0){i=deck.length-1}show(i)}
 function clock(){$('#clock').textContent=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}
 
-const BUILD = 8;   // bump on each deploy so the TV can be checked against the latest commit
+const BUILD = 9;   // bump on each deploy so the TV can be checked against the latest commit
 $('#build').textContent='Build '+BUILD;
 clock();setInterval(clock,1000);
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
