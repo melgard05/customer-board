@@ -1,32 +1,14 @@
-#!/usr/bin/env python3
-"""Build index.html from src/board.tpl.html with all images embedded.
-
-  {{img:name}}  -> data URI for src/img/name ('' if the file is missing)
-  /*THANKS*/[]  -> every image in src/img/thanks/ (thank-you card photos)
-  /*BADGES*/[]  -> every image in src/img/best/   (Best of the Lakes logos)
-Run from the repo root:  python3 src/build.py
-"""
-import base64, json, mimetypes, pathlib, re
-
-SRC = pathlib.Path(__file__).resolve().parent
-ROOT = SRC.parent
-IMG = SRC / 'img'
-EXT = {'.jpg', '.jpeg', '.png', '.webp', '.gif', '.svg'}
-
-def uri(p):
-    mime = mimetypes.guess_type(p.name)[0] or 'application/octet-stream'
-    if p.suffix.lower() == '.svg':
-        mime = 'image/svg+xml'
-    return f'data:{mime};base64,' + base64.b64encode(p.read_bytes()).decode()
-
-def folder(name):
-    d = IMG / name
-    return [uri(p) for p in sorted(d.iterdir()) if p.suffix.lower() in EXT] if d.is_dir() else []
-
-html = (SRC / 'board.tpl.html').read_text(encoding='utf-8')
-html = re.sub(r'\{\{img:([^}]+)\}\}',
-              lambda m: uri(IMG / m.group(1)) if (IMG / m.group(1)).is_file() else '', html)
-thanks, badges = folder('thanks'), folder('best')
-html = html.replace('/*THANKS*/[]', json.dumps(thanks)).replace('/*BADGES*/[]', json.dumps(badges))
-(ROOT / 'index.html').write_text(html, encoding='utf-8')
-print(f'index.html built: {len(thanks)} thank-you card(s), {len(badges)} badge(s), {len(html)//1024} KB')
+# Builds index.html from src/board.tpl.html by embedding the images in src/img.
+# Same layout as the break room board (crew-board). Run from the repo root:  python3 src/build.py
+# Thank-you cards: drop photos (JPG/PNG) into src/img/thanks/ and each becomes its own slide.
+import re,base64,os,json
+R=os.path.dirname(os.path.abspath(__file__))
+s=open(os.path.join(R,'board.tpl.html')).read()
+b64=lambda p,mt:f"data:{mt};base64,"+base64.b64encode(open(os.path.join(R,p),'rb').read()).decode()
+M=[('LOGOT','img/logo_t.png','image/png'),('LOGO','img/logo.png','image/png'),('TIPPYO','img/tippy_o.png','image/png'),('TIPPY','img/tippy.png','image/png'),('REAR','img/rear.jpg','image/jpeg'),('FRONT','img/front.jpg','image/jpeg'),('ROLL','img/roll.jpg','image/jpeg'),('QR','img/qr.svg','image/svg+xml')]+[(f'BEST{y}',f'img/best{y}.png','image/png') for y in range(2019,2027)]
+for k,p,mt in M: s=s.replace('{{'+k+'}}',b64(p,mt))
+T=os.path.join(R,'img','thanks')
+cards=[b64(os.path.join('img','thanks',f),'image/png' if f.lower().endswith('.png') else 'image/jpeg') for f in sorted(os.listdir(T)) if f.lower().endswith(('.jpg','.jpeg','.png'))] if os.path.isdir(T) else []
+s=s.replace('/*THANKS*/[]',json.dumps(cards))
+open(os.path.join(R,'..','index.html'),'w').write(s)
+print(f'built index.html ({len(cards)} thank-you card{"s" if len(cards)!=1 else ""})')

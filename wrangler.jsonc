@@ -1,8 +1,0 @@
-// Cloudflare Worker settings: serves index.html as a static site.
-// "name" must match the Worker's name in the Cloudflare dashboard.
-{
-  "name": "customer-board",
-  "compatibility_date": "2026-11-01",
-  "workers_dev": true,
-  "assets": { "directory": "." }
-}
