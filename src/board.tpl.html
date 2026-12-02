@@ -159,6 +159,12 @@ h1{font-size:88px;line-height:1.02;font-weight:800;margin:0 0 44px;letter-spacin
 .tile b{font-size:130px;line-height:1;font-weight:800;color:var(--acc)}
 .tile span{font-size:34px;font-weight:600;margin-top:16px}
 .note{font-size:36px;margin-top:50px;opacity:.9}
+.quote{--bg:#a9692b;--acc:#ffe2a8}
+.qcard{position:relative;background:#fff;color:#3b2016;border-radius:36px;padding:56px 70px 46px 150px;max-width:1420px;margin-top:30px;box-shadow:0 14px 0 rgba(0,0,0,.18)}
+.qcard::before{content:"\201C";position:absolute;left:34px;top:6px;font-size:240px;line-height:1;font-weight:900;color:#a9692b;font-family:Georgia,serif}
+.qcard p{margin:0;font-size:44px;line-height:1.32;font-weight:600}
+.qcard p.sm{font-size:38px}
+.qcard .by{margin-top:26px;font-size:34px;font-weight:800;color:#a9692b}
 /* thank-you cards */
 .thx{--bg:#a9692b;--acc:#ffe2a8;display:grid;grid-template-columns:minmax(0,1fr) 980px;gap:60px;align-items:center}
 .thx .frame{height:620px;background:#fff}
@@ -202,6 +208,11 @@ const HOLIDAY_LEAD=21;                                       // show the holiday
 /* Short notices, e.g. weather delays. Each shows through its 'until' date (YYYY-MM-DD).
    ['Holiday week','Pickups after the holiday run one day late.','2026-12-31'] */
 const ANNOUNCE=[];
+/* Customer quotes (one slide each). Leave out names, addresses, emails and account numbers.
+   ['Quote text','Who it is from'] */
+const QUOTES=[
+ ["Congratulations on 40 years of service! I think we have been with you since the beginning. We've been in our house for 46 years. If not the beginning, shortly thereafter. Service has always been great. We certainly understand the reasons for the price increase too. Merry Christmas and Happy New Year to all the employees at SS.",'A longtime customer']
+];
 /* Crew start dates for the "By the numbers" slide. Dates only: no names or birthdays on this public board.
    Copy from crew-board's CREW list (4th column) when someone joins or leaves. */
 const STARTS=[
@@ -422,6 +433,12 @@ function build(){
     <div class="lede rise" style="--i:2">${BEST.length} years running, ${BEST[0][0]}–${BEST[BEST.length-1][0]}. Thank you for voting for us!</div>
     <div class="badges">${BEST.map(([y,src],i)=>`<img class="pop" style="--i:${i}" alt="Best of ${y}" src="${src}">`).join('')}</div>`});
 
+  /* customer quotes */
+  QUOTES.forEach(([q,by])=>S.push({cls:'quote',dur:16000,html:`
+    <div class="kick rise" style="--i:0">From our customers</div><h1 class="rise" style="--i:1">Thank you!</h1>
+    <div class="qcard rise" style="--i:2"><p${q.length>260?' class="sm"':''}>${q}</p><div class="by">— ${by}</div></div>
+    <img class="tippy rise" style="--i:3;right:120px;bottom:110px;height:300px" alt="" src="${IMG.tippyO}">`}));
+
   /* thank-you cards: one slide per photo in src/img/thanks/ */
   THANKS.forEach(src=>S.push({cls:'thx',dur:12000,html:`<div>
     <div class="kick rise" style="--i:0">From our customers</div><h1 class="rise" style="--i:1">Thank you!</h1>
@@ -471,7 +488,7 @@ function show(i){
 function go(step){let i=idx+step;if(!deck.length||i>=deck.length){render();i=0}else if(i<0){i=deck.length-1}show(i)}
 function clock(){$('#clock').textContent=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}
 
-const BUILD = 10;   // bump on each deploy so the TV can be checked against the latest commit
+const BUILD = 11;   // bump on each deploy so the TV can be checked against the latest commit
 $('#build').textContent='Build '+BUILD;
 clock();setInterval(clock,1000);
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
