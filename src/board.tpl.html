@@ -165,6 +165,11 @@ h1{font-size:88px;line-height:1.02;font-weight:800;margin:0 0 44px;letter-spacin
 .qcard p{margin:0;font-size:44px;line-height:1.32;font-weight:600}
 .qcard p.sm{font-size:38px}
 .qcard .by{margin-top:26px;font-size:34px;font-weight:800;color:#a9692b}
+/* Steve's Sanitation University photo */
+.ssu{--bg:#4b2a1f;--acc:#e0b56a;display:grid;grid-template-columns:minmax(0,1fr) 470px;gap:80px;align-items:center;padding-right:150px}
+.ssu .frame{height:640px;transform:rotate(-2deg);margin-top:190px}
+.ssu .frame img{width:100%;height:100%;object-fit:cover;object-position:50% 0%;display:block}
+.ssu .lede{max-width:1050px}
 /* thank-you cards */
 .thx{--bg:#a9692b;--acc:#ffe2a8;display:grid;grid-template-columns:minmax(0,1fr) 980px;gap:60px;align-items:center}
 .thx .frame{height:620px;background:#fff}
@@ -226,7 +231,7 @@ const STARTS=[
 /* ================================================================= */
 
 const BEST=[[2019,"{{BEST2019}}"],[2020,"{{BEST2020}}"],[2021,"{{BEST2021}}"],[2022,"{{BEST2022}}"],[2023,"{{BEST2023}}"],[2024,"{{BEST2024}}"],[2025,"{{BEST2025}}"],[2026,"{{BEST2026}}"]];
-const IMG={logo:"{{LOGO}}",logoT:"{{LOGOT}}",tippy:"{{TIPPY}}",tippyO:"{{TIPPYO}}",qr:"{{QR}}"};
+const IMG={logo:"{{LOGO}}",logoT:"{{LOGOT}}",tippy:"{{TIPPY}}",tippyO:"{{TIPPYO}}",qr:"{{QR}}",ssu:"{{SSU}}"};
 const THANKS=/*THANKS*/[];                                   // filled by build.py from src/img/thanks/
 
 const LITE=location.hash!=='#full'&&(location.hash==='#lite'||/Tizen|SMART-TV|SmartTV|Web0S|NetCast|AFT|CrKey/i.test(navigator.userAgent));
@@ -433,6 +438,14 @@ function build(){
     <div class="lede rise" style="--i:2">${BEST.length} years running, ${BEST[0][0]}–${BEST[BEST.length-1][0]}. Thank you for voting for us!</div>
     <div class="badges">${BEST.map(([y,src],i)=>`<img class="pop" style="--i:${i}" alt="Best of ${y}" src="${src}">`).join('')}</div>`});
 
+  /* Steve's Sanitation University hoodies */
+  S.push({cls:'ssu',dur:14000,html:`<div>
+    <div class="kick rise" style="--i:0">Steve's Sanitation University</div>
+    <h1 class="rise" style="--i:1">School spirit, Steve's style</h1>
+    <p class="lede rise" style="--i:2">The hoodies started as a senior-year idea from one of our own. A former school-break crew member and the business &amp; accounting teacher who taught so many of our team liked them so much, they asked for one too.</p>
+    <p class="lede rise" style="--i:3;color:var(--acc);font-weight:700">Proud of the people who grow up with us.</p></div>
+    <div class="frame rise" style="--i:2"><img alt="Two people wearing Steve's Sanitation University hoodies" src="${IMG.ssu}"></div>`});
+
   /* customer quotes */
   QUOTES.forEach(([q,by])=>S.push({cls:'quote',dur:16000,html:`
     <div class="kick rise" style="--i:0">From our customers</div><h1 class="rise" style="--i:1">Thank you!</h1>
@@ -488,7 +501,7 @@ function show(i){
 function go(step){let i=idx+step;if(!deck.length||i>=deck.length){render();i=0}else if(i<0){i=deck.length-1}show(i)}
 function clock(){$('#clock').textContent=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}
 
-const BUILD = 11;   // bump on each deploy so the TV can be checked against the latest commit
+const BUILD = 12;   // bump on each deploy so the TV can be checked against the latest commit
 $('#build').textContent='Build '+BUILD;
 clock();setInterval(clock,1000);
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
