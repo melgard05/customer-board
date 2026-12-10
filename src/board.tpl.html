@@ -170,6 +170,10 @@ h1{font-size:88px;line-height:1.02;font-weight:800;margin:0 0 44px;letter-spacin
 .ssu .frame{height:640px;transform:rotate(-2deg);margin-top:190px}
 .ssu .frame img{width:100%;height:100%;object-fit:cover;object-position:50% 0%;display:block}
 .ssu .lede{max-width:1050px}
+/* cake pops photo */
+.cake{--bg:#6b3a1c;--acc:#ffd98a;display:grid;grid-template-columns:minmax(0,1fr) 1000px;gap:60px;align-items:center}
+.cake .frame{height:563px;margin-top:150px;transform:rotate(1.5deg)}
+.cake .frame img{width:100%;height:100%;object-fit:cover;display:block}
 /* thank-you cards */
 .thx{--bg:#a9692b;--acc:#ffe2a8;display:grid;grid-template-columns:minmax(0,1fr) 980px;gap:60px;align-items:center}
 .thx .frame{height:620px;background:#fff}
@@ -231,7 +235,7 @@ const STARTS=[
 /* ================================================================= */
 
 const BEST=[[2019,"{{BEST2019}}"],[2020,"{{BEST2020}}"],[2021,"{{BEST2021}}"],[2022,"{{BEST2022}}"],[2023,"{{BEST2023}}"],[2024,"{{BEST2024}}"],[2025,"{{BEST2025}}"],[2026,"{{BEST2026}}"]];
-const IMG={logo:"{{LOGO}}",logoT:"{{LOGOT}}",tippy:"{{TIPPY}}",tippyO:"{{TIPPYO}}",qr:"{{QR}}",ssu:"{{SSU}}"};
+const IMG={logo:"{{LOGO}}",logoT:"{{LOGOT}}",tippy:"{{TIPPY}}",tippyO:"{{TIPPYO}}",qr:"{{QR}}",ssu:"{{SSU}}",cake:"{{CAKE}}"};
 const THANKS=/*THANKS*/[];                                   // filled by build.py from src/img/thanks/
 
 const LITE=location.hash!=='#full'&&(location.hash==='#lite'||/Tizen|SMART-TV|SmartTV|Web0S|NetCast|AFT|CrKey/i.test(navigator.userAgent));
@@ -446,6 +450,14 @@ function build(){
     <p class="lede rise" style="--i:3;color:var(--acc);font-weight:700">Proud of the people who grow up with us.</p></div>
     <div class="frame rise" style="--i:2"><img alt="Two people wearing Steve's Sanitation University hoodies" src="${IMG.ssu}"></div>`});
 
+  /* cake pops with toy Steve's trucks */
+  S.push({cls:'cake',dur:13000,html:`<div>
+    <div class="kick rise" style="--i:0">Spotted at a party</div>
+    <h1 class="rise" style="--i:1">Our trucks made the party!</h1>
+    <p class="lede rise" style="--i:2">A kid's party treat: toy Steve's Sanitation garbage trucks hauling a full load of chocolate cake pops.</p>
+    <p class="lede rise" style="--i:3;color:var(--acc);font-weight:700">Best load we've ever picked up.</p></div>
+    <div class="frame rise" style="--i:2"><img alt="Cake pops with toy Steve's Sanitation garbage trucks" src="${IMG.cake}"></div>`});
+
   /* customer quotes */
   QUOTES.forEach(([q,by])=>S.push({cls:'quote',dur:16000,html:`
     <div class="kick rise" style="--i:0">From our customers</div><h1 class="rise" style="--i:1">Thank you!</h1>
@@ -501,7 +513,7 @@ function show(i){
 function go(step){let i=idx+step;if(!deck.length||i>=deck.length){render();i=0}else if(i<0){i=deck.length-1}show(i)}
 function clock(){$('#clock').textContent=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}
 
-const BUILD = 12;   // bump on each deploy so the TV can be checked against the latest commit
+const BUILD = 13;   // bump on each deploy so the TV can be checked against the latest commit
 $('#build').textContent='Build '+BUILD;
 clock();setInterval(clock,1000);
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
